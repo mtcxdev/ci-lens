@@ -61,6 +61,6 @@ python -m unittest discover -s tests -v
 python -m ci_lens scan .
 ```
 
-Initial implementation under review. CI, local Python tests and package build verification are required before release.
+Initial implementation under review. All 85 unittest cases passed against commit fd60761 on Python 3.13.18 and PyYAML 6.0.3. Self-audit found no issues in its own workflow, and a local wheel build succeeded. Hosted GitHub Actions and additional Python versions remain to be verified before release.
 
 MIT licensed.
