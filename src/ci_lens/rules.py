@@ -47,6 +47,11 @@ def mapping(value):
     return value if isinstance(value, dict) else {}
 
 
+def zero_setting(value):
+    # bool is a subclass of int; floats and booleans are not zero settings.
+    return (type(value) is int and value == 0) or (isinstance(value, str) and value == "0")
+
+
 def trigger_map(value):
     if isinstance(value, str):
         return {value: {}}
@@ -121,15 +126,15 @@ def audit(workflow: dict, filename: str, policy: Policy) -> Iterator[Finding]:
                 yield finding("CI011", step_loc + ".uses")
             if action == "actions/upload-artifact":
                 days = params.get("retention-days")
-                if days is None or days in (0, "0"):
+                if days is None or zero_setting(days):
                     yield finding("CI003", step_loc)
                 elif isinstance(days, int) and not isinstance(days, bool) and days > policy.retention_days:
                     yield finding("CI004", step_loc, f"Artifact retention is {days} days; policy threshold is {policy.retention_days}")
                 elif isinstance(days, str) and re.fullmatch(r"[0-9]{1,5}", days) and int(days) > policy.retention_days:
                     yield finding("CI004", step_loc, f"Artifact retention exceeds {policy.retention_days} days")
-            if action == "actions/checkout" and params.get("fetch-depth") in (0, "0"):
+            if action == "actions/checkout" and zero_setting(params.get("fetch-depth")):
                 yield finding("CI009", step_loc)
-            if action == "actions/cache" or action.startswith("actions/cache/"):
+            if action in {"actions/cache", "actions/cache/restore"}:
                 has_cache = True
             if action == "actions/setup-node":
                 if params.get("cache") or params.get("package-manager-cache") not in (False, "false", None):

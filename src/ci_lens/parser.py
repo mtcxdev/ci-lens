@@ -67,7 +67,7 @@ def parse_workflow(text: str) -> dict:
         raise ValueError("Workflow exceeds 512 KiB")
     try:
         value = yaml.load(text, Loader=WorkflowLoader)
-    except yaml.YAMLError as exc:
+    except (yaml.YAMLError, ValueError, TypeError, KeyError, OverflowError, RecursionError) as exc:
         mark = getattr(exc, "problem_mark", None)
         # Avoid returning raw YAML or snippets of potentially sensitive values.
         where = f" at line {mark.line + 1}" if mark else ""
