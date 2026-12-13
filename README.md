@@ -4,6 +4,25 @@ Less waste. Better workflows.
 
 A read-only, local-first static auditor for GitHub Actions workflows. It reports configuration observations; it does not run workflows, modify files, call GitHub APIs or estimate actual billed minutes.
 
+## Architecture
+
+**Runtime:** Local Python CLI.
+
+CLI → workflow discovery → bounded YAML parsing → rule evaluation → text, JSON or Markdown reporting. The modules in `src/ci_lens/` separate parsing, rules, scanning, models and reporting. No GitHub API credentials or remote execution.
+
+## Capabilities
+
+Find risky token permissions, expensive-looking workflow patterns, missing timeouts, artifact retention and concurrency issues; use failure thresholds in CI.
+
+## Get started
+
+```sh
+git clone https://github.com/mtcxdev/ci-lens.git
+cd ci-lens
+python -m pip install .
+ci-lens scan .
+```
+
 ## Install from source
 
 Python 3.11+:
@@ -61,6 +80,10 @@ python -m unittest discover -s tests -v
 python -m ci_lens scan .
 ```
 
-Initial implementation under review. All 85 unittest cases passed against commit fd60761 on Python 3.13.18 and PyYAML 6.0.3. Self-audit found no issues in its own workflow, and a local wheel build succeeded. Hosted GitHub Actions and additional Python versions remain to be verified before release.
+Source implementation on main. All 85 unittest cases passed against commit fd60761 on Python 3.13.18 and PyYAML 6.0.3. Self-audit found no issues in its own workflow, and a local wheel build succeeded. Hosted CI has passed; additional Python versions remain to be verified before release.
 
 MIT licensed.
+
+## Support development
+
+This project is MIT licensed. All implemented functionality is available without a donation, paid tier or license check. If it helps you, consider [sponsoring mtcxdev on GitHub](https://github.com/sponsors/mtcxdev) to support maintenance, documentation and future improvements. Sponsorship is entirely optional.

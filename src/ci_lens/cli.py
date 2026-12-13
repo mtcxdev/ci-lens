@@ -16,7 +16,7 @@ def positive_int(raw: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="ci-lens", description="Read-only GitHub Actions workflow auditor")
+    parser = argparse.ArgumentParser(prog="ci-lens", description="Read-only GitHub Actions workflow auditor", epilog="Optional support: https://github.com/sponsors/mtcxdev")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("rules", help="List available rules")
